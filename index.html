@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARUVI — Heritage Silk Saree House (Estd 1952)</title>
+  <meta name="description" content="ARUVI — Handwoven Kanchipuram silk sarees where everything behaves like cloth." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Opening: Stitched Logo & Falling Red Silk -->
+  <div id="opening" class="opening-overlay" aria-label="ARUVI opening animation">
+    <div class="opening-silk-curtain" aria-hidden="true"></div>
+    <div class="opening-crest">
+      <svg class="crest-svg" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+        <rect class="crest-fill" x="20" y="18" width="280" height="104" rx="52" />
+        <rect class="crest-frame" x="14" y="12" width="292" height="116" rx="58" />
+        <text class="crest-word" x="160" y="88" text-anchor="middle">ARUVI</text>
+      </svg>
+      <div class="opening-estd">ESTD <span id="estdYear">1920</span> · KANCHIPURAM</div>
+    </div>
+    <button id="skipOpening" class="opening-skip" type="button">Skip →</button>
+  </div>
+
+  <!-- Floating Navigation Menu -->
+  <header id="floatingNav" class="floating-nav" role="banner">
+    <a href="#hero" class="nav-logo" aria-label="ARUVI Home">ARUVI</a>
+    <nav class="nav-links" aria-label="Page sections">
+      <div id="navPillBg" class="nav-pill-bg" aria-hidden="true"></div>
+      <a href="#hero" class="nav-link is-active" data-section="hero">Home</a>
+      <a href="#moods" class="nav-link" data-section="moods">Moods</a>
+      <a href="#try-the-look" class="nav-link" data-section="try-the-look">Try the Look</a>
+      <a href="#muse" class="nav-link" data-section="muse">The Muse</a>
+      <a href="#all-sarees" class="nav-link" data-section="all-sarees">All Sarees</a>
+      <a href="#the-rack" class="nav-link" data-section="the-rack">The Rack</a>
+      <a href="#reels" class="nav-link" data-section="reels">Reels</a>
+      <a href="#bridal" class="nav-link" data-section="bridal">Bridal</a>
+      <a href="#the-loom" class="nav-link" data-section="the-loom">The Loom</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="openWishlistBtn" class="nav-icon-btn" type="button" aria-label="Open wishlist">
+        ♡ <span id="wishlistBadge" class="nav-badge">0</span>
+      </button>
+      <button id="openBagBtn" class="nav-icon-btn" type="button" aria-label="Open shopping bag">
+        🛍 <span id="bagBadge" class="nav-badge">0</span>
+      </button>
+      <a href="#footer" class="pill-btn pill-btn--red nav-cta">
+        Visit the Store <span class="pill-circle">→</span>
+      </a>
+      <button id="mobileMenuOpen" class="nav-icon-btn nav-mobile-toggle" type="button" aria-label="Open menu">☰</button>
+    </div>
+    <div class="nav-progress" aria-hidden="true"><div id="navProgressBar" class="nav-progress-bar"></div></div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <button id="mobileMenuClose" class="mobile-menu-close" type="button" aria-label="Close menu">✕</button>
+    <a href="#hero">Home</a>
+    <a href="#moods">Six Moods</a>
+    <a href="#try-the-look">Try the Look</a>
+    <a href="#muse">The Muse</a>
+    <a href="#all-sarees">All Sarees</a>
+    <a href="#the-rack">The Rack</a>
+    <a href="#reels">Reels</a>
+    <a href="#bridal">Bridal Collection</a>
+    <a href="#the-loom">The Loom</a>
+  </div>
+
+  <main>
+    <!-- 1. HERO: Hanging Silk -->
+    <section id="hero" class="page-section hero-section" aria-label="Hero hanging silk">
+      <canvas id="heroCanvas" class="hero-canvas"></canvas>
+      <div class="hero-content">
+        <div></div>
+        <div class="hero-stage-mid">
+          <div class="hero-stitch-left">Silk<br />for the</div>
+          <div id="heroMuseFigure" class="hero-muse-figure"></div>
+          <div class="hero-stitch-right">woven<br />divine.</div>
+        </div>
+        <div class="hero-bottom">
+          <div class="hero-left-info">
+            <p class="hero-sub">Handwoven silk sarees from the temple looms of Kanchipuram, bordered in real zari.</p>
+            <div class="hero-btn-row">
+              <a href="#try-the-look" class="pill-btn pill-btn--red">Try the look <span class="pill-circle">↗</span></a>
+              <a href="#the-rack" class="pill-btn pill-btn--white">Browse the rack <span class="pill-circle">↗</span></a>
+            </div>
+          </div>
+          <div class="hero-right-info">
+            <div class="hero-swatches" role="group" aria-label="Choose hero silk">
+              <button id="heroPrev" class="swatch-arrow" type="button" aria-label="Previous silk">‹</button>
+              <div id="heroSwatchList" style="display:flex;gap:7px;"></div>
+              <button id="heroNext" class="swatch-arrow" type="button" aria-label="Next silk">›</button>
+            </div>
+            <h1 id="heroSilkName" class="hero-silk-name">Magenta Shot Silk</h1>
+            <div class="hero-silk-meta">
+              <span id="heroSilkDesc">Shot silk, magenta on violet</span>
+              <strong id="heroSilkPrice">₹29,800</strong>
+            </div>
+            <div class="hero-buy-row">
+              <button id="heroWishBtn" class="icon-circle-btn" type="button" aria-label="Save to wishlist">♡</button>
+              <button id="heroAddBtn" class="pill-btn pill-btn--white" type="button">Add to bag <span class="pill-circle">+</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SIX MOODS: Temple Arches with Curtains -->
+    <section id="moods" class="page-section section-white" aria-label="Six moods">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">The ARUVI archive, since 1952</div>
+          <h2 class="section-title">Six moods. <span class="shine">Timeless drapes.</span></h2>
+        </div>
+        <p class="section-head-note">Six windows, six silks. Draw a curtain aside to see who is wearing it.</p>
+      </div>
+      <div id="moodsGrid" class="moods-grid"></div>
+    </section>
+
+    <!-- 3. TRY THE LOOK -->
+    <section id="try-the-look" class="page-section section-white" aria-label="Try the look">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Styled head to toe</div>
+          <h2 class="section-title">Try the <span class="shine">Look.</span></h2>
+        </div>
+        <p class="section-head-note">Point at any piece to glide in to where she wears it. Add all six pieces together for 10% less.</p>
+      </div>
+      <div class="look-stage">
+        <div id="lookLineup" class="look-lineup">
+          <div id="lookZoomDot" class="look-zoom-dot" aria-hidden="true"></div>
+          <div class="look-controls">
+            <button id="lookPrev" class="icon-circle-btn" type="button" aria-label="Previous look">‹</button>
+            <button id="lookNext" class="icon-circle-btn" type="button" aria-label="Next look">›</button>
+          </div>
+        </div>
+        <div class="look-panel">
+          <div class="look-title-row">
+            <h3 id="lookName">Meenakshi Magenta</h3>
+            <span id="lookOccasion" class="look-occasion">Muhurtham Reception</span>
+          </div>
+          <div id="lookPiecesGrid" class="look-pieces-grid"></div>
+          <div class="look-bundle-bar">
+            <div class="look-bundle-price">
+              Full 6-piece look (10% off)
+              <strong id="lookBundlePrice">₹68,400</strong>
+            </div>
+            <button id="addFullLookBtn" class="pill-btn pill-btn--red" type="button">
+              Add full look to bag <span class="pill-circle">+</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ONE ENDLESS SAREE (THE MUSE) -->
+    <section id="muse" class="page-section section-dark muse-section" aria-label="One endless saree">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">The Muse Theatre</div>
+          <h2 class="section-title">One endless <span class="shine">saree.</span></h2>
+        </div>
+        <p class="section-head-note">Drag across the dark theatre to pull the woven ribbon along. Every panel is an heirloom weave.</p>
+      </div>
+      <div id="museCanvasWrap" class="muse-canvas-wrap">
+        <canvas id="museCanvas" class="muse-canvas"></canvas>
+      </div>
+      <div class="muse-footer-bar">
+        <div class="muse-active-info">
+          <h3 id="musePanelName">Madurai Crimson Korvai</h3>
+          <p id="musePanelNote">Three-shuttle temple border, 240g pure silk</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button id="musePrev" class="icon-circle-btn" type="button" aria-label="Pull left">‹</button>
+          <button id="museNext" class="icon-circle-btn" type="button" aria-label="Pull right">›</button>
+          <button id="museAddBtn" class="pill-btn pill-btn--red" type="button">
+            Add to bag · <span id="musePanelPrice">₹32,400</span> <span class="pill-circle">+</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FIND YOUR FOREVER SAREE -->
+    <section id="all-sarees" class="page-section section-white" aria-label="Find your forever saree">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Every drape in one endless row</div>
+          <h2 class="section-title">Find your <span class="shine">forever saree.</span></h2>
+        </div>
+        <p id="arcCountNote" class="section-head-note">Showing 16 handwoven silks.</p>
+      </div>
+      <div id="filterBar" class="filter-bar"></div>
+      <div id="arcStage" class="arc-stage"></div>
+      <div class="arc-nav-row">
+        <button id="arcPrev" class="icon-circle-btn" type="button" aria-label="Previous saree">‹</button>
+        <button id="arcNext" class="icon-circle-btn" type="button" aria-label="Next saree">›</button>
+      </div>
+    </section>
+
+    <!-- 6. THE RACK -->
+    <section id="the-rack" class="page-section section-white" aria-label="The Rack">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Wooden hangers on a brass rail</div>
+          <h2 class="section-title">Every silk, <span class="shine">on the rail.</span></h2>
+        </div>
+        <p class="section-head-note">Brush along the rail to swing the clothes. Click any piece to take it off the rail.</p>
+      </div>
+      <div class="rack-stage">
+        <canvas id="rackCanvas" class="rack-canvas"></canvas>
+        <div id="rackDrawer" class="rack-detail-drawer" aria-hidden="true">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span id="rackItemCat" class="eyebrow" style="margin:0;">Sarees</span>
+              <button id="rackCloseBtn" type="button" aria-label="Return to rail" style="font-size:18px;">✕</button>
+            </div>
+            <h3 id="rackItemName" style="font-size:22px;font-weight:800;margin-top:8px;">Madras Check Kanjivaram</h3>
+            <p id="rackItemPrice" style="font-size:18px;font-weight:700;color:var(--red);margin-top:4px;">₹28,400</p>
+            <div id="rackPreviewSwatch" style="height:120px;border-radius:14px;border:2px solid var(--gold-light);margin:14px 0;"></div>
+            <div style="font-size:12px;font-weight:700;color:var(--muted);">Select Size</div>
+            <div id="rackSizeRow" class="size-row"></div>
+          </div>
+          <button id="rackAddBtn" class="pill-btn pill-btn--red" type="button" style="justify-content:space-between;">
+            Add to bag <span class="pill-circle">+</span>
+          </button>
+        </div>
+      </div>
+      <div id="rackTabs" class="rack-tabs"></div>
+    </section>
+
+    <!-- 7. SILK, IN MOTION (REELS) -->
+    <section id="reels" class="page-section section-white" aria-label="Silk in motion">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">The Muse Reels</div>
+          <h2 class="section-title">Silk, in <span class="shine">motion.</span></h2>
+        </div>
+        <p class="section-head-note">Tap the middle story to open it full screen and add the saree straight into your bag.</p>
+      </div>
+      <div id="reelsStrip" class="reels-strip"></div>
+      <div class="arc-nav-row">
+        <button id="reelPrev" class="icon-circle-btn" type="button" aria-label="Previous film">‹</button>
+        <button id="reelNext" class="icon-circle-btn" type="button" aria-label="Next film">›</button>
+      </div>
+    </section>
+
+    <!-- 8. THE BRIDAL COLLECTION -->
+    <section id="bridal" class="page-section section-dark bridal-section" aria-label="The Bridal Collection">
+      <canvas id="bridalCanvas" class="bridal-canvas"></canvas>
+      <div class="bridal-content">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Temple corridor before dawn</div>
+            <h2 class="section-title">The Bridal <span class="shine">Collection.</span></h2>
+          </div>
+          <p class="section-head-note">Carry the flame with your pointer. Touch any of the seven brass lamps to light it and reveal its bride.</p>
+        </div>
+
+        <div class="bridal-showcase">
+          <div id="bridalArchGlow" class="bridal-arch-glow">
+            <div id="bridalFigure"></div>
+          </div>
+          <div class="bridal-info">
+            <div id="bridalLampTag" class="eyebrow">Touch a lamp below</div>
+            <h3 id="bridalName">Seven Sacred Flames</h3>
+            <p id="bridalDesc">Ignite a brass lamp to bring its heirloom bridal Kanjivaram out of the temple dark.</p>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <strong id="bridalPrice" style="font-size:20px;color:var(--gold-light);"></strong>
+              <button id="bridalAddBtn" class="pill-btn pill-btn--red" type="button" style="display:none;">
+                Add to bag <span class="pill-circle">+</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div id="bridalLampsRow" class="bridal-lamps-row"></div>
+          <div id="bridalCounter" class="bridal-counter" style="margin-top:12px;">0 of 7 lamps lit</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. THE LOOM -->
+    <section id="the-loom" class="page-section section-white" aria-label="The Loom">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Bespoke handloom studio</div>
+          <h2 class="section-title">Three silks, <span class="shine">one weave.</span></h2>
+        </div>
+        <p class="section-head-note">Choose silks for the Border, Body, and Pallu. Move across the loom to throw the shuttle and weave your saree.</p>
+      </div>
+      <div class="loom-grid">
+        <div class="loom-canvas-wrap">
+          <canvas id="loomCanvas" class="loom-canvas"></canvas>
+        </div>
+        <div class="loom-controls">
+          <div id="loomStepPills" class="loom-step-pills"></div>
+          <div id="loomSwatches" class="loom-swatches"></div>
+          <div class="loom-summary">
+            <div>
+              <div style="font-size:12px;color:var(--muted);font-weight:600;">Custom 3-silk weave (10% off)</div>
+              <strong id="loomTotalPrice" style="font-size:21px;">₹32,400</strong>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="loomResetBtn" class="filter-chip" type="button">Weave another</button>
+              <button id="loomAddBtn" class="pill-btn pill-btn--red" type="button">
+                Add weave to bag <span class="pill-circle">+</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER: THE LAST SILK -->
+  <footer id="footer" class="page-section footer-section" aria-label="Footer">
+    <canvas id="footerCanvas" class="footer-canvas"></canvas>
+    <div class="footer-content">
+      <div class="eyebrow" style="color:var(--gold-light);">Kanchipuram · Since 1952</div>
+      <div class="footer-giant-word">ARUVI</div>
+      <div>
+        <div class="footer-grid">
+          <div>
+            <h4>The Silk House</h4>
+            <p style="font-size:14px;line-height:1.6;color:rgba(255,244,228,0.82);max-width:340px;">
+              14 Raja Veedhi, Temple Loom Quarter, Kanchipuram. Handwoven mulberry silks bordered in silver-core zari.
+            </p>
+            <form id="newsletterForm" class="newsletter-form">
+              <input type="email" id="newsletterEmail" placeholder="Your email for loom releases" required />
+              <button class="pill-btn pill-btn--white" type="submit">Join <span class="pill-circle">→</span></button>
+            </form>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <div class="footer-links">
+              <a href="#moods">Six Moods</a>
+              <a href="#try-the-look">Try the Look</a>
+              <a href="#all-sarees">All Sarees</a>
+              <a href="#the-rack">The Rack</a>
+              <a href="#bridal">Bridal Collection</a>
+              <a href="#the-loom">The Loom</a>
+            </div>
+          </div>
+          <div>
+            <h4>House Care</h4>
+            <div class="footer-links">
+              <a href="#hero">Pure Zari Certificate</a>
+              <a href="#hero">Silk Folding & Care</a>
+              <a href="#the-loom">Private Loom Appointments</a>
+              <a href="#footer">Demo Store Notice</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <span>© 1952–2026 ARUVI Silk House (Demo Brand). All names & prices are illustrative.</span>
+          <span>Everything on this page behaves like cloth.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bottom Jelly Text Ribbon -->
+  <div id="jellyRibbon" class="jelly-ribbon" aria-hidden="true">
+    <div id="jellyTrack" class="jelly-track"></div>
+  </div>
+
+  <!-- Fullscreen Reel Modal -->
+  <div id="reelModal" class="reel-modal" aria-hidden="true">
+    <div id="reelPlayer" class="reel-player">
+      <div id="reelProgressRow" class="reel-progress-row"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;z-index:3;">
+        <div>
+          <div id="reelModalTitle" style="font-weight:800;font-size:18px;">The First Fold</div>
+          <div id="reelModalSaree" style="font-size:13px;color:var(--gold-light);">Magenta Shot Silk</div>
+        </div>
+        <button id="reelCloseBtn" class="icon-circle-btn" type="button" aria-label="Close reel">✕</button>
+      </div>
+      <div id="reelModalVisual" style="margin:auto;width:190px;"></div>
+      <div style="z-index:3;">
+        <p id="reelModalStory" style="font-size:14px;line-height:1.5;margin-bottom:14px;"></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <button id="reelModalPrev" class="icon-circle-btn" type="button" aria-label="Previous story">‹</button>
+          <button id="reelModalAdd" class="pill-btn pill-btn--white" type="button">Add to bag <span class="pill-circle">+</span></button>
+          <button id="reelModalNext" class="icon-circle-btn" type="button" aria-label="Next story">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Bag & Wishlist Drawers -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <aside id="bagDrawer" class="side-drawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3 style="font-size:20px;font-weight:800;">Your Silk Bag</h3>
+      <button id="closeBagBtn" type="button" aria-label="Close bag" style="font-size:20px;">✕</button>
+    </div>
+    <div id="bagItemsList" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total-row">
+        <span>Total</span>
+        <span id="bagTotalText">₹0</span>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Demo store: items are kept in this session and no payment is taken.</p>
+      <button id="checkoutDemoBtn" class="pill-btn pill-btn--red" type="button" style="width:100%;justify-content:space-between;">
+        Reserve at Kanchipuram House <span class="pill-circle">→</span>
+      </button>
+    </div>
+  </aside>
+
+  <aside id="wishlistDrawer" class="side-drawer" aria-label="Wishlist">
+    <div class="drawer-head">
+      <h3 style="font-size:20px;font-weight:800;">Saved Silks</h3>
+      <button id="closeWishlistBtn" type="button" aria-label="Close wishlist" style="font-size:20px;">✕</button>
+    </div>
+    <div id="wishlistItemsList" class="drawer-body"></div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/silk-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
